@@ -1,0 +1,162 @@
+/* Merlons Digital — shared stylesheet for all pages. */
+
+:root {
+  --ink: #14161a;
+  --ink-soft: #4a4f5a;
+  --rule: #d8dbe2;
+  --paper: #ffffff;
+  --wash: #f5f6f8;
+  --accent: #1f4b3f;
+  --accent-soft: #e8efec;
+  --focus: #1f4b3f;
+  --maxw: 46rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #eceef2;
+    --ink-soft: #a9b0bd;
+    --rule: #2f343d;
+    --paper: #14161a;
+    --wash: #1b1f26;
+    --accent: #8fcbb6;
+    --accent-soft: #1d2a26;
+    --focus: #8fcbb6;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:hover { text-decoration: none; }
+a:focus-visible, summary:focus-visible, .skip:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
+
+header.site {
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+header.site .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: baseline;
+  padding-top: 1.1rem;
+  padding-bottom: 1.1rem;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+
+nav.site { display: flex; flex-wrap: wrap; gap: 1.15rem; }
+nav.site a { color: var(--ink-soft); text-decoration: none; font-size: 0.95rem; }
+nav.site a:hover, nav.site a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+main { padding: 2.5rem 0 3.5rem; }
+
+h1 { font-size: clamp(1.7rem, 4.5vw, 2.15rem); line-height: 1.2; margin: 0 0 0.6rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.28rem; line-height: 1.3; margin: 2.6rem 0 0.75rem; }
+h3 { font-size: 1.05rem; margin: 1.7rem 0 0.35rem; }
+
+p, li { max-width: 68ch; }
+p { margin: 0 0 1rem; }
+
+.lede { font-size: 1.12rem; color: var(--ink-soft); margin-bottom: 1.6rem; }
+
+.rule { border: 0; border-top: 1px solid var(--rule); margin: 2.4rem 0; }
+
+ul { padding-left: 1.2rem; }
+li { margin-bottom: 0.4rem; }
+
+.callout {
+  background: var(--wash);
+  border-left: 3px solid var(--accent);
+  padding: 1rem 1.15rem;
+  margin: 1.6rem 0;
+  border-radius: 0 4px 4px 0;
+}
+.callout p:last-child { margin-bottom: 0; }
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--paper);
+  text-decoration: none;
+  padding: 0.7rem 1.15rem;
+  border-radius: 4px;
+  font-weight: 600;
+  margin: 0.4rem 0.6rem 0.4rem 0;
+}
+.btn:hover { text-decoration: underline; }
+.btn.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.95rem;
+}
+th, td { text-align: left; padding: 0.65rem 0.7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; }
+
+.svc { border-top: 1px solid var(--rule); padding-top: 1.5rem; margin-top: 1.5rem; }
+.svc:first-of-type { border-top: 0; padding-top: 0; margin-top: 0.5rem; }
+
+.meta { color: var(--ink-soft); font-size: 0.92rem; }
+
+.disclaimer {
+  background: var(--wash);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 1rem 1.15rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin: 2rem 0;
+}
+.disclaimer p { margin-bottom: 0.6rem; }
+.disclaimer p:last-child { margin-bottom: 0; }
+
+footer.site {
+  border-top: 1px solid var(--rule);
+  background: var(--wash);
+  padding: 1.6rem 0 2rem;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+footer.site a { color: var(--ink-soft); }
+footer.site p { margin: 0 0 0.6rem; }
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--paper);
+  padding: 0.5rem 0.8rem;
+  z-index: 10;
+}
+.skip:focus { left: 0.75rem; top: 0.75rem; }
+
+dl.contact { margin: 1.2rem 0; }
+dl.contact dt { font-weight: 600; margin-top: 1rem; }
+dl.contact dd { margin: 0.15rem 0 0 0; }
